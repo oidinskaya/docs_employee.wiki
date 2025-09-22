@@ -1,0 +1,96 @@
+== Методы работы с сотрудниками (Person)
+
+[cols="1,3,3,3", options="header"]
+|===
+|Метод | Назначение | Параметры | Возвращаемое значение
+
+|`AddPerson` [Obsolete]
+|Устаревший метод создания сотрудника
+|`Guid user` — идентификатор пользователя  
+`PersonProps person` — данные сотрудника
+|`EmployeeRequestResult<Guid>` — Guid созданного сотрудника
+
+|`SavePerson`
+|Создание или обновление сотрудника
+|`Guid user`, `Person person`
+|`EmployeeRequestResult`
+
+|`GetPerson`
+|Получение конкретного сотрудника по Guid
+|`Guid user`, `Guid personGuid`
+|`EmployeeRequestResult<Person>`
+
+|`GetPersons`
+|Получение списка сотрудников пользователя с поддержкой пагинации
+|`Guid user`, `int? skip`, `int? take`, `IEnumerable<string> fieldsToInclude`
+|`EmployeeRequestResult<PersonsResponse>`
+
+|`DeletePerson`
+|Удаление сотрудника
+|`Guid user`, `Guid personGuid`
+|`EmployeeRequestResult`
+
+|`SearchPersons`
+|Поиск сотрудников по фильтру
+|`Guid user`, `IFilter filter`, `int? skip`, `int? take`, `IEnumerable<string> fieldsToInclude`
+|`EmployeeRequestResult<PersonsResponse>`
+|===
+
+== Методы работы с должностями (Position)
+
+[cols="1,3,3,3", options="header"]
+|===
+|Метод | Назначение | Параметры | Возвращаемое значение
+
+|`SavePosition`
+|Создание или обновление должности сотрудника
+|`Guid user`, `Position position`
+|`EmployeeRequestResult`
+
+|`GetPosition`
+|Получение должности сотрудника в конкретной организации
+|`Guid user`, `Guid person`, `Guid organization`
+|`EmployeeRequestResult<Position>`
+|===
+
+== Методы работы с ролями (Role)
+
+[cols="1,3,3,3", options="header"]
+|===
+|Метод | Назначение | Параметры | Возвращаемое значение
+
+|`SaveRole`
+|Создание или обновление роли сотрудника
+|`Guid user`, `Role role`
+|`EmployeeRequestResult`
+
+|`DeleteRole`
+|Удаление конкретной роли сотрудника в организации
+|`Guid user`, `Guid organization`, `RoleType roleType`
+|`EmployeeRequestResult`
+
+|`DeleteRoles`
+|Удаление всех ролей в организации
+|`Guid user`, `Guid organization`
+|`EmployeeRequestResult`
+
+|`GetRole`
+|Получение конкретной роли по типу в организации
+|`Guid user`, `Guid organization`, `RoleType roleType`
+|`EmployeeRequestResult<RoleResponse>`
+
+|`GetRoles(Guid user, Guid organization)`
+|Получение всех ролей пользователя в одной организации
+|`Guid user`, `Guid organization`
+|`EmployeeRequestResult<IReadOnlyDictionary<RoleType, RoleResponse>>`
+
+|`GetRoles(Guid user)`
+|Получение всех ролей пользователя во всех организациях
+|`Guid user`
+|`EmployeeRequestResult<IReadOnlyDictionary<Guid, IReadOnlyDictionary<RoleType, RoleResponse>>>`
+
+|`GetPersonRoles`
+|Получение списка ролей конкретного сотрудника
+|`Guid user`, `Guid person`, `int? skip`, `int? take`
+|`EmployeeRequestResult<IReadOnlyList<Role>>`
+|===
