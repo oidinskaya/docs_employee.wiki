@@ -2,7 +2,7 @@
 
 *_Вопросы лиду документирования:_* 
 _1. Принято ли указывать в документации устаревшие методы? Ниже метод AddPerson не указан, т.к. в коде указано [Obsolete]._
-_2. Предоставьте, пожалуйста, ваш шаблон для описания методов. Нужно ли указывать параметры и возвращаемое значение, как показано ниже?
+_2. Предоставьте, пожалуйста, ваш шаблон для описания методов. Нужно ли указывать параметры и возвращаемое значение, как показано ниже? Я впервые документирую методы из кода, поэтому прошу проверить корректность.
 
 [cols="15,30,25,30", options="header"]
 |===
@@ -12,33 +12,33 @@ _2. Предоставьте, пожалуйста, ваш шаблон для �
 |Создание или обновление сотрудника (идемпотентный метод)
 |`user` — Guid пользователя  
 `person` — сотрудник (`Person`)
-|`EmployeeRequestResult`
+|Результат выполнения
 
 |GetPerson
 |Получение данных сотрудника по идентификатору
 |`user` — Guid пользователя  
 `personGuid` — Guid сотрудника
-|`EmployeeRequestResult<Person>`
+|Объект `Person`
 
 |GetPersons
 |Получение списка сотрудников пользователя
 |`user` — Guid пользователя  
 `skip`, `take` — пагинация  
 `fieldsToInclude` — выбор полей
-|`EmployeeRequestResult<PersonsResponse>`
+|Список объектов `PersonsResponse`
 
 |DeletePerson
 |Удаление сотрудника
 |`user` — Guid пользователя  
 `personGuid` — Guid сотрудника
-|`EmployeeRequestResult`
+|Результат выполнения
 
 |SearchPersons
 |Поиск сотрудников по фильтру
 |`user` — Guid пользователя  
 `filter` — условия поиска  
 `skip`, `take`, `fieldsToInclude`
-|`EmployeeRequestResult<PersonsResponse>`
+|Результат поиска
 |===
 
 == Методы работы с должностями (Position)
@@ -51,14 +51,14 @@ _2. Предоставьте, пожалуйста, ваш шаблон для �
 |Создание или обновление должности сотрудника в организации
 |`user` — Guid пользователя  
 `position` — должность (`Position`)
-|`EmployeeRequestResult`
+|Результат выполнения
 
 |GetPosition
 |Получение должности сотрудника в организации
 |`user` — Guid пользователя  
 `person` — Guid сотрудника  
 `organization` — Guid организации
-|`EmployeeRequestResult<Position>`
+|Объект `Position`
 |===
 
 == Методы работы с ролями (Role)
@@ -71,33 +71,33 @@ _2. Предоставьте, пожалуйста, ваш шаблон для �
 |Создание или обновление роли сотрудника
 |`user` — Guid пользователя +
 `role` — роль (`Role`)
-|`EmployeeRequestResult`
+|Результат выполнения
 
 |DeleteRole
 |Удаление роли сотрудника в организации
 |`user` — Guid пользователя +
 `organization` — Guid организации + 
 `roleType` — тип роли
-|`EmployeeRequestResult`
+|Результат выполнения
 
 |DeleteRoles
 |Удаление всех ролей в организации
 |`user` — Guid пользователя +
 `organization` — Guid организации +
-|`EmployeeRequestResult`
+|Результат выполнения
 
 |GetRole
 |Получение роли в организации по типу
 |`user` — Guid пользователя +
 `organization` — Guid организации +
 `roleType` — тип роли +
-|`EmployeeRequestResult<RoleResponse>`
+|Объект `RoleResponse`
 
 |GetRoles (по организации)
 |Получение всех ролей в одной организации
 |`user` — Guid пользователя +
 `organization` — Guid организации
-|`EmployeeRequestResult<IReadOnlyDictionary<RoleType, RoleResponse>>`
+|Словарь: `organizationId → {RoleType → RoleResponse}`.
 
 |GetRoles (по пользователю)
 |Получение всех ролей сотрудника во всех организациях
@@ -111,5 +111,5 @@ _2. Предоставьте, пожалуйста, ваш шаблон для �
 |`user` — Guid пользователя +
 `person` — Guid сотрудника +
 `skip`, `take` — пагинация
-|`EmployeeRequestResult<IReadOnlyList<Role>>`
+|Список объектов `Role`
 |===
