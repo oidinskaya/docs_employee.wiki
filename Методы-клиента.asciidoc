@@ -10,33 +10,33 @@ _2. Предоставьте, пожалуйста, ваш шаблон для �
 
 |SavePerson
 |Создание или обновление сотрудника (идемпотентный метод)
-|`user` – Guid пользователя  
-`person` – сотрудник (`Person`)
+|`user` — Guid пользователя  
+`person` — сотрудник (`Person`)
 |`EmployeeRequestResult`
 
 |GetPerson
 |Получение данных сотрудника по идентификатору
-|`user` – Guid пользователя  
-`personGuid` – Guid сотрудника
+|`user` — Guid пользователя  
+`personGuid` — Guid сотрудника
 |`EmployeeRequestResult<Person>`
 
 |GetPersons
 |Получение списка сотрудников пользователя
-|`user` – Guid пользователя  
-`skip`, `take` – пагинация  
-`fieldsToInclude` – выбор полей
+|`user` — Guid пользователя  
+`skip`, `take` — пагинация  
+`fieldsToInclude` — выбор полей
 |`EmployeeRequestResult<PersonsResponse>`
 
 |DeletePerson
 |Удаление сотрудника
-|`user` – Guid пользователя  
-`personGuid` – Guid сотрудника
+|`user` — Guid пользователя  
+`personGuid` — Guid сотрудника
 |`EmployeeRequestResult`
 
 |SearchPersons
 |Поиск сотрудников по фильтру
-|`user` – Guid пользователя  
-`filter` – условия поиска  
+|`user` — Guid пользователя  
+`filter` — условия поиска  
 `skip`, `take`, `fieldsToInclude`
 |`EmployeeRequestResult<PersonsResponse>`
 |===
@@ -49,15 +49,15 @@ _2. Предоставьте, пожалуйста, ваш шаблон для �
 
 |SavePosition
 |Создание или обновление должности сотрудника в организации
-|`user` – Guid пользователя  
-`position` – должность (`Position`)
+|`user` — Guid пользователя  
+`position` — должность (`Position`)
 |`EmployeeRequestResult`
 
 |GetPosition
 |Получение должности сотрудника в организации
-|`user` – Guid пользователя  
-`person` – Guid сотрудника  
-`organization` – Guid организации
+|`user` — Guid пользователя  
+`person` — Guid сотрудника  
+`organization` — Guid организации
 |`EmployeeRequestResult<Position>`
 |===
 
@@ -69,47 +69,47 @@ _2. Предоставьте, пожалуйста, ваш шаблон для �
 
 |SaveRole
 |Создание или обновление роли сотрудника
-|`user` – Guid пользователя  
-`role` – роль (`Role`)
+|`user` — Guid пользователя +
+`role` — роль (`Role`)
 |`EmployeeRequestResult`
 
 |DeleteRole
 |Удаление роли сотрудника в организации
-|`user` – Guid пользователя  
-`organization` – Guid организации  
-`roleType` – тип роли
+|`user` — Guid пользователя +
+`organization` — Guid организации + 
+`roleType` — тип роли
 |`EmployeeRequestResult`
 
 |DeleteRoles
 |Удаление всех ролей в организации
-|`user` – Guid пользователя  
-`organization` – Guid организации
+|`user` — Guid пользователя +
+`organization` — Guid организации +
 |`EmployeeRequestResult`
 
 |GetRole
 |Получение роли в организации по типу
-|`user` – Guid пользователя  
-`organization` – Guid организации  
-`roleType` – тип роли
+|`user` — Guid пользователя +
+`organization` — Guid организации +
+`roleType` — тип роли +
 |`EmployeeRequestResult<RoleResponse>`
 
 |GetRoles (по организации)
 |Получение всех ролей в одной организации
-|`user` – Guid пользователя  
-`organization` – Guid организации
+|`user` — Guid пользователя +
+`organization` — Guid организации
 |`EmployeeRequestResult<IReadOnlyDictionary<RoleType, RoleResponse>>`
 
 |GetRoles (по пользователю)
 |Получение всех ролей сотрудника во всех организациях
-|`user` – Guid пользователя
-|`EmployeeRequestResult<IReadOnlyDictionary<Guid, IReadOnlyDictionary<RoleType, RoleResponse>>>`  
-ключ 1 – Guid организации  
+|`user` — Guid пользователя
+|`EmployeeRequestResult<IReadOnlyDictionary<Guid, IReadOnlyDictionary<RoleType, RoleResponse>>>` +  
+ключ 1 – Guid организации +
 ключ 2 – тип роли
 
 |GetPersonRoles
 |Получение списка ролей конкретного сотрудника
-|`user` – Guid пользователя  
-`person` – Guid сотрудника  
-`skip`, `take` – пагинация
+|`user` — Guid пользователя +
+`person` — Guid сотрудника +
+`skip`, `take` — пагинация
 |`EmployeeRequestResult<IReadOnlyList<Role>>`
 |===
