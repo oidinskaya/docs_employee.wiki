@@ -102,7 +102,7 @@ _2. Предоставьте, пожалуйста, ваш шаблон для �
 |GetRoles (по пользователю)
 |Получение всех ролей сотрудника во всех организациях
 |`user` — Guid пользователя
-|`EmployeeRequestResult<IReadOnlyDictionary<Guid, IReadOnlyDictionary<RoleType, RoleResponse>>>` +  
+|Список объектов `Role` 
 ключ 1 – Guid организации +
 ключ 2 – тип роли
 
